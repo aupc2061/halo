@@ -4,6 +4,7 @@ stop at the start of each packed document, and the block and message attention r
 
 from __future__ import annotations
 
+import contextvars
 import functools
 import math
 
@@ -31,6 +32,7 @@ UPSTREAM_MESSAGE_ATTENTION_RESIDUAL_FORWARD = inkling2_loop_modeling.Inkling2Loo
 # whether a row restarts.
 _CROSSING_TAPS_ATTR = "_inkling2_crossing_taps"
 _RESTARTS_ATTR = "_inkling2_restarts"
+_LOOP_MESSAGE_CACHE = contextvars.ContextVar("inkling2_loop_message_cache", default=None)
 
 
 def _router_forward(self, hidden_states: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
@@ -77,12 +79,88 @@ def _message_gate_forward(self, hidden_states: torch.Tensor, message: torch.Tens
     return (1 - forget_gate) * hidden_states + message_gate * message
 
 
+class _LoopMessagePreparation(torch.autograd.Function):
+    @staticmethod
+    def forward(ctx, block_states, partial_block_states, prepared, norm):
+        ctx.save_for_backward(block_states, partial_block_states)
+        ctx.norm = norm
+        return prepared
+
+    @staticmethod
+    def backward(ctx, grad_output):
+        create_graph = torch.is_grad_enabled()
+        block_states, partial_block_states = ctx.saved_tensors
+        with torch.enable_grad():
+            blocks = block_states if create_graph and block_states.requires_grad else block_states.detach().requires_grad_()
+            partial = (
+                partial_block_states
+                if create_graph and partial_block_states.requires_grad
+                else partial_block_states.detach().requires_grad_()
+            )
+            prepared = ctx.norm(torch.cat([blocks, partial.unsqueeze(-2)], dim=-2).float())
+            grads = torch.autograd.grad(prepared, (blocks, partial), grad_output, create_graph=create_graph)
+        return *grads, None, None
+
+
+def _loop_message_scope_forward(upstream):
+    @functools.wraps(upstream)
+    def forward(self, *args, **kwargs):
+        token = _LOOP_MESSAGE_CACHE.set({"entry": None})
+        try:
+            return upstream(self, *args, **kwargs)
+        finally:
+            _LOOP_MESSAGE_CACHE.reset(token)
+
+    forward._loop_message_scope = True
+    return forward
+
+
 def _message_attention_residual_forward(self, block_states, partial_block_states, loop_layer_idx):
     """Inkling-2-Mini's messages: a looped layer's four queries (query, key, value, MLP) attend over the previous
     pass's block states, as :func:`_block_attention_residual_forward`. Upstream hands them to the attention interface,
     which under ``inkling2_relative_flex`` would run the toolkit kernel on a call that has no heads."""
-    stacked_states = torch.cat([block_states, partial_block_states.unsqueeze(-2)], dim=-2).float()
-    stacked_states = self.norm(stacked_states)
+    cache = _LOOP_MESSAGE_CACHE.get()
+    norm = self.norm
+    module_hooks = torch.nn.modules.module
+    has_hooks = any(
+        (
+            norm._forward_hooks,
+            norm._forward_pre_hooks,
+            norm._backward_hooks,
+            norm._backward_pre_hooks,
+            module_hooks._global_forward_hooks,
+            module_hooks._global_forward_pre_hooks,
+            module_hooks._global_backward_hooks,
+            module_hooks._global_backward_pre_hooks,
+        )
+    )
+    if (
+        cache is None
+        or type(norm) is not inkling2_loop_modeling.Inkling2LoopUnweightedRMSNorm
+        or getattr(norm.forward, "__func__", None) is not inkling2_loop_modeling.Inkling2LoopUnweightedRMSNorm.forward
+        or torch._C._are_functorch_transforms_active()
+        or torch.is_inference_mode_enabled()
+        or block_states.is_inference()
+        or partial_block_states.is_inference()
+        or has_hooks
+    ):
+        stacked_states = norm(torch.cat([block_states, partial_block_states.unsqueeze(-2)], dim=-2).float())
+    else:
+        entry = cache["entry"]
+        versions = (block_states._version, partial_block_states._version, norm.eps)
+        if (
+            entry is None
+            or entry[0] is not self
+            or entry[1] is not block_states
+            or entry[2] is not partial_block_states
+            or entry[3] != versions
+        ):
+            with torch.no_grad():
+                prepared = norm(torch.cat([block_states, partial_block_states.unsqueeze(-2)], dim=-2).float())
+            entry = (self, block_states, partial_block_states, versions, prepared)
+            cache["entry"] = entry
+        # Each consumer needs its own backward: summing before the bf16 cast changes rounding.
+        stacked_states = _LoopMessagePreparation.apply(block_states, partial_block_states, entry[4], norm)
     hidden_size = stacked_states.shape[-1]
     queries = self.query[loop_layer_idx].float()
     # [..., blocks, 4], normalized over the blocks -> [..., 4, hidden]
@@ -328,6 +406,9 @@ def _patch_module(modeling, prefix: str, decoder_layers: tuple[str, ...]) -> Non
 def apply_inkling2_patches() -> None:
     """Inkling 2's and Inkling-2-Mini's modules, each patched once."""
     _patch_module(inkling2_modeling, "Inkling2", ("SlidingDecoderLayer", "FullDecoderLayer"))
+    text_model = inkling2_loop_modeling.Inkling2LoopTextModel
+    if not getattr(text_model.forward, "_loop_message_scope", False):
+        patch_layer_forward(text_model, _loop_message_scope_forward(text_model.forward))
     message_residual = inkling2_loop_modeling.Inkling2LoopMessageAttentionResidual
     message_gate = inkling2_loop_modeling.Inkling2LoopMessageGate
     if message_residual.forward is not _message_attention_residual_forward:
