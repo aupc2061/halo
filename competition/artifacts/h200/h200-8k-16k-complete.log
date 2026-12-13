@@ -1,0 +1,44 @@
+2026-12-13 19:48:28+05:30 GPU PRECHECK NVIDIA H200, 143771, 143166
+2026-12-13 19:48:28+05:30 data volume free GiB 381.47
+2026-12-13 19:48:28+05:30 OFFICIAL BENCHMARK ['/usr/bin/python', 'scripts/benchmarks/reference/compare.py', 'run', 'inkling2-mini-sft-lora-1gpu', '--base', '70cd62be9e925056afac9b8fa005bb72573079f8', '--repeats', '3', '--points', '8192x1,8192x2,16384x1', '--root', '/mnt/inkling/official-loop-reference', '--out', '/mnt/inkling/official-loop-reference/results-h200-unfinished-diagnostic/inkling2-mini-sft-lora-1gpu']
+2026-12-13 19:48:32+05:30 [compare] scratch root /mnt/inkling/official-loop-reference (from --root)
+2026-12-13 19:48:32+05:30 [compare] inkling2-mini-sft-lora-1gpu: 18 measured launches and 2 discarded warm-up launches, each a model load and 25 steps. A launch an earlier run of the same base, head and kit finished is read back.
+2026-12-13 19:48:50+05:30 [compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 1 head in /mnt/inkling/official-loop-reference/results-h200-unfinished-diagnostic/inkling2-mini-sft-lora-1gpu/8192x1/warm-up-head
+2026-12-13 19:51:41+05:30 [compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 1 base in /mnt/inkling/official-loop-reference/results-h200-unfinished-diagnostic/inkling2-mini-sft-lora-1gpu/8192x1/warm-up-base
+2026-12-13 19:54:00+05:30 [compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 1 base in /mnt/inkling/official-loop-reference/results-h200-unfinished-diagnostic/inkling2-mini-sft-lora-1gpu/8192x1/base-1
+2026-12-13 19:56:21+05:30 [compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 1 head in /mnt/inkling/official-loop-reference/results-h200-unfinished-diagnostic/inkling2-mini-sft-lora-1gpu/8192x1/head-1
+2026-12-13 19:58:39+05:30 [compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 1 head in /mnt/inkling/official-loop-reference/results-h200-unfinished-diagnostic/inkling2-mini-sft-lora-1gpu/8192x1/head-2
+2026-12-13 20:00:57+05:30 [compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 1 base in /mnt/inkling/official-loop-reference/results-h200-unfinished-diagnostic/inkling2-mini-sft-lora-1gpu/8192x1/base-2
+2026-12-13 20:03:17+05:30 [compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 1 base in /mnt/inkling/official-loop-reference/results-h200-unfinished-diagnostic/inkling2-mini-sft-lora-1gpu/8192x1/base-3
+2026-12-13 20:05:39+05:30 [compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 1 head in /mnt/inkling/official-loop-reference/results-h200-unfinished-diagnostic/inkling2-mini-sft-lora-1gpu/8192x1/head-3
+2026-12-13 20:07:58+05:30 [compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 2 head in /mnt/inkling/official-loop-reference/results-h200-unfinished-diagnostic/inkling2-mini-sft-lora-1gpu/8192x2/head-1
+2026-12-13 20:11:29+05:30 [compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 2 base in /mnt/inkling/official-loop-reference/results-h200-unfinished-diagnostic/inkling2-mini-sft-lora-1gpu/8192x2/base-1
+2026-12-13 20:14:58+05:30 [compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 2 base in /mnt/inkling/official-loop-reference/results-h200-unfinished-diagnostic/inkling2-mini-sft-lora-1gpu/8192x2/base-2
+2026-12-13 20:18:26+05:30 [compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 2 head in /mnt/inkling/official-loop-reference/results-h200-unfinished-diagnostic/inkling2-mini-sft-lora-1gpu/8192x2/head-2
+2026-12-13 20:21:54+05:30 [compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 2 head in /mnt/inkling/official-loop-reference/results-h200-unfinished-diagnostic/inkling2-mini-sft-lora-1gpu/8192x2/head-3
+2026-12-13 20:25:23+05:30 [compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 2 base in /mnt/inkling/official-loop-reference/results-h200-unfinished-diagnostic/inkling2-mini-sft-lora-1gpu/8192x2/base-3
+2026-12-13 20:28:58+05:30 [compare] inkling2-mini-sft-lora-1gpu seq 16k, batch 1 base in /mnt/inkling/official-loop-reference/results-h200-unfinished-diagnostic/inkling2-mini-sft-lora-1gpu/16384x1/base-1
+2026-12-13 20:32:47+05:30 [compare] inkling2-mini-sft-lora-1gpu seq 16k, batch 1 head in /mnt/inkling/official-loop-reference/results-h200-unfinished-diagnostic/inkling2-mini-sft-lora-1gpu/16384x1/head-1
+2026-12-13 20:36:35+05:30 [compare] inkling2-mini-sft-lora-1gpu seq 16k, batch 1 head in /mnt/inkling/official-loop-reference/results-h200-unfinished-diagnostic/inkling2-mini-sft-lora-1gpu/16384x1/head-2
+2026-12-13 20:40:20+05:30 [compare] inkling2-mini-sft-lora-1gpu seq 16k, batch 1 base in /mnt/inkling/official-loop-reference/results-h200-unfinished-diagnostic/inkling2-mini-sft-lora-1gpu/16384x1/base-2
+2026-12-13 20:44:04+05:30 [compare] inkling2-mini-sft-lora-1gpu seq 16k, batch 1 base in /mnt/inkling/official-loop-reference/results-h200-unfinished-diagnostic/inkling2-mini-sft-lora-1gpu/16384x1/base-3
+2026-12-13 20:47:47+05:30 [compare] inkling2-mini-sft-lora-1gpu seq 16k, batch 1 head in /mnt/inkling/official-loop-reference/results-h200-unfinished-diagnostic/inkling2-mini-sft-lora-1gpu/16384x1/head-3
+2026-12-13 20:51:34+05:30 inkling2-mini-sft-lora-1gpu: base 70cd62be9e92, head e84b27a752a1
+2026-12-13 20:51:34+05:30 point                    base tokens/s/GPU   head tokens/s/GPU  speedup  base GiB  head GiB  checks
+2026-12-13 20:51:34+05:30 seq 8k, batch 1                    2,732.8             2,733.8    1.000      84.2      77.8  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok (within noise)
+2026-12-13 20:51:34+05:30 seq 8k, batch 2                    2,812.9             2,812.8    1.000     119.2     106.4  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok (within noise)
+2026-12-13 20:51:34+05:30 seq 16k, batch 1                   2,612.0             2,611.6    1.000     119.2     106.4  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok (within noise)
+2026-12-13 20:51:34+05:30 gain (geometric mean over 3 of 3 points): 1.000 (+0.0%, 0 points outside noise)
+2026-12-13 20:51:34+05:30 [compare] wrote /mnt/inkling/official-loop-reference/results-h200-unfinished-diagnostic/inkling2-mini-sft-lora-1gpu/result.json
+2026-12-13 20:51:34+05:30 BENCHMARK EXIT 0
+2026-12-13 20:51:37+05:30 inkling2-mini-sft-lora-1gpu: base 70cd62be9e92, head e84b27a752a1
+2026-12-13 20:51:37+05:30 point                    base tokens/s/GPU   head tokens/s/GPU  speedup  base GiB  head GiB  checks
+2026-12-13 20:51:37+05:30 seq 8k, batch 1                    2,732.8             2,733.8    1.000      84.2      77.8  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok (within noise)
+2026-12-13 20:51:37+05:30 seq 8k, batch 2                    2,812.9             2,812.8    1.000     119.2     106.4  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok (within noise)
+2026-12-13 20:51:37+05:30 seq 16k, batch 1                   2,612.0             2,611.6    1.000     119.2     106.4  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok (within noise)
+2026-12-13 20:51:37+05:30 gain (geometric mean over 3 of 3 points): 1.000 (+0.0%, 0 points outside noise)
+2026-12-13 20:51:37+05:30 
+2026-12-13 20:51:37+05:30 No result block:
+2026-12-13 20:51:37+05:30 - --points left out 1024x1, 1024xmax, 2048x1, 2048xmax, 4096x1, 4096xmax, 8192xmax, 16384xmax, 32768x1, 32768xmax; the result block reports every point of the row
+2026-12-13 20:51:37+05:30 - --points added 8192x2, which the row does not have
+2026-12-13 20:51:38+05:30 REPORT EXIT 1

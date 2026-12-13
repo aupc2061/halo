@@ -1,0 +1,57 @@
+{
+  "metric": "tokens per second per GPU; geometric mean of nine measured points",
+  "unit": "tokens/s/GPU",
+  "baseline": 2403.7326412835214,
+  "value": 2367.7382157349275,
+  "repeats": 3,
+  "seed": 42,
+  "points": [
+    {
+      "label": "seq 1k, batch 1",
+      "baseline": 1074.0650764657007,
+      "value": 988.0762600945108
+    },
+    {
+      "label": "seq 1k, batch 16",
+      "baseline": 2695.158653318399,
+      "value": 2694.8907148246108
+    },
+    {
+      "label": "seq 2k, batch 1",
+      "baseline": 2084.699081828979,
+      "value": 1981.7840234060384
+    },
+    {
+      "label": "seq 2k, batch 8",
+      "baseline": 2861.3812182440815,
+      "value": 2862.426262855081
+    },
+    {
+      "label": "seq 4k, batch 1",
+      "baseline": 2660.9367164138794,
+      "value": 2656.1888642535546
+    },
+    {
+      "label": "seq 4k, batch 5",
+      "baseline": 2903.78976147407,
+      "value": 2902.7940689078796
+    },
+    {
+      "label": "seq 8k, batch 1",
+      "baseline": 2732.8236575979367,
+      "value": 2733.7540533579063
+    },
+    {
+      "label": "seq 8k, batch 2",
+      "baseline": 2812.9272558544885,
+      "value": 2812.814986550729
+    },
+    {
+      "label": "seq 16k, batch 1",
+      "baseline": 2611.9905108435946,
+      "value": 2611.590706395964
+    }
+  ],
+  "unmeasured": "32k batch 1: baseline OOM in one capacity probe; candidate untested. The 32k largest-batch point was not measured.",
+  "provenance": "Point verdicts from the reference kit; partial jobs combined as participant reports organizer support advised."
+}

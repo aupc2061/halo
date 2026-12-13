@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reusing loop-message preparation in Inkling-2-Mini</title>
+  <style>
+    body { max-width: 900px; margin: 3rem auto; padding: 0 1.25rem; font: 16px/1.6 system-ui, sans-serif; color: #17212d; }
+    table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+    td, th { padding: .55rem; border-bottom: 1px solid #d9e1ea; text-align: right; }
+    td:first-child, th:first-child { text-align: left; }
+    .scroll { overflow-x: auto; }
+    code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+<h1>Reusing loop-message preparation in Inkling-2-Mini</h1>
+<p>Team lead: @aupc2061</p>
+<p>This work reduces activation memory during LoRA supervised fine-tuning of Inkling-2-Mini in Halo. Loop-message attention repeatedly prepares the same previous-pass states. The change reuses concatenated, normalized states when their inputs and relevant conditions match, while retaining a separate backward computation for each consumer.</p>
+<h2>Measurements</h2>
+<p>One NVIDIA H200; Inkling-2-Mini attention LoRA; seed 42; three repeats per side. Throughput is the median tokens per second per GPU. Memory is the highest peak allocated across the three repeats. Base and candidate measurements were collected across separate jobs; the participant reports that organizer support approved combining partial runs.</p>
+<div class="scroll"><table>
+<thead><tr><th>Tokens / batch</th><th>Baseline tok/s</th><th>Candidate tok/s</th><th>Baseline GiB</th><th>Candidate GiB</th></tr></thead>
+<tbody>
+<tr><td>1024 / 1</td><td>1074.0650764657007</td><td>988.0762600945108</td><td>53.63</td><td>52.83</td></tr>
+<tr><td>1024 / 16</td><td>2695.158653318399</td><td>2694.8907148246108</td><td>119.16</td><td>106.36</td></tr>
+<tr><td>2048 / 1</td><td>2084.699081828979</td><td>1981.7840234060384</td><td>58.00</td><td>56.40</td></tr>
+<tr><td>2048 / 8</td><td>2861.3812182440815</td><td>2862.426262855081</td><td>119.16</td><td>106.36</td></tr>
+<tr><td>4096 / 1</td><td>2660.9367164138794</td><td>2656.1888642535546</td><td>66.74</td><td>63.54</td></tr>
+<tr><td>4096 / 5</td><td>2903.78976147407</td><td>2902.7940689078796</td><td>136.64</td><td>120.64</td></tr>
+<tr><td>8192 / 1</td><td>2732.8236575979367</td><td>2733.7540533579063</td><td>84.21</td><td>77.81</td></tr>
+<tr><td>8192 / 2</td><td>2812.9272558544885</td><td>2812.814986550729</td><td>119.16</td><td>106.37</td></tr>
+<tr><td>16384 / 1</td><td>2611.9905108435946</td><td>2611.590706395964</td><td>119.17</td><td>106.37</td></tr>
+</tbody></table></div>
+<p>The reference point-level data and loss checks passed at all nine shapes. The 1024-token batch-1 throughput regression was outside the benchmark's noise margin; the other measured differences were within it. One new 4096-token batch-5 baseline launch ran without a discarded warm-up. A baseline capacity probe at 32768 tokens, batch 1, ran out of memory; the candidate was not tested there.</p>
+<h2>Reproduction and limits</h2>
+<p>Base: <code>70cd62be9e925056afac9b8fa005bb72573079f8</code>. Candidate: <code>e84b27a752a1694ecc20149f4950efcf09a13a80</code>. Reference row: <code>inkling2-mini-sft-lora-1gpu</code>. A clean-checkout reproduction command remains to be verified. These results cover one H200 and LoRA training; they do not establish multi-GPU behavior.</p>
+<h2>Platforms used</h2>
+<p>Modal: one H200 for benchmark measurements and CPU-only jobs to collect and check saved records.</p>
+<h2>Third-party materials</h2>
+<p>Halo, Thinking Machines' <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini">Inkling-2-Mini</a> (revision <code>fcd43a4241eb71e9f56f5f4d4bb125438cc613d9</code>) and <a href="https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k">UltraChat</a> split <code>train_sft</code> (revision <code>8049631c405ae6576f93f445c6b8166f76f5505a</code>). No other published optimization was reported as reused.</p>
+</body>
+</html>
