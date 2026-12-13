@@ -9,6 +9,7 @@
 - Best-use tracks: none
 - Team lead: @aupc2061
 - Branch of the public fork: codex/inkling-loop-submission
+- Submission status: final review
 - Writeup: https://huggingface.co/spaces/aupc2061/halo-inkling-loop
 
 ## What changed and why
