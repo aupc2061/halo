@@ -36,7 +36,7 @@
 <h2>Reproduction and limits</h2>
 <p>Base: <code>70cd62be9e925056afac9b8fa005bb72573079f8</code>. Candidate optimization: <code>e84b27a752a1694ecc20149f4950efcf09a13a80</code>. On the public Halo 1.3.0 Hopper image, run the following command on each checkout:</p>
 <pre><code>python scripts/benchmarks/reference/compare.py measure inkling2-mini-sft-lora-1gpu --point 4096x1 --root /tmp/halo-reference</code></pre>
-<p>The command completed for both revisions on one H200 using cached public model and data files, with no Hugging Face token passed to the runs. The initial model and data download was not timed. These results cover one H200 and LoRA training; they do not establish multi-GPU behavior.</p>
+<p>The command completed for both revisions on one H200 using cached public model and data files, with no Hugging Face token passed to the runs. The initial model and data download was not timed. These results cover one H200 and LoRA training; they do not establish multi-GPU behavior. The focused Inkling CPU tests passed and Ruff passed after a documentation-tooling lint fix. The full CPU conventions suite failed in the Modal environment, including port-range incompatibility and inaccessible <code>/proc/self/clear_refs</code>.</p>
 <h2>Platforms used</h2>
 <p>Modal: one H200 for benchmark measurements and CPU-only jobs to collect and check saved records.</p>
 <h2>Third-party materials</h2>

@@ -33,4 +33,4 @@ summary = {
 }
 output = root / 'h200-aggregated-summary.json'
 output.write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
-print(json.dumps(summary, indent=2))
+print(json.dumps(summary, indent=2))  # noqa: T201

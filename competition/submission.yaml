@@ -163,7 +163,7 @@ writeup: "https://huggingface.co/spaces/aupc2061/halo-inkling-loop"         # ad
 artifacts: ["competition/artifacts/h200"]       # paths with logs, traces or profiles
 agents: [{name: "Codex", model: "gpt-6.1-terra"}, {name: "Codex", model: "GPT-6"}]          # coding agents used
 notes: ""           # free form: anything else the judges should know
-limitations: "Single H200 LoRA; 1k batch 1 slower; candidate 32k untested; reproduction verified with cached public data and model, initial downloads not timed."     # free form: where it does not help, what it costs, what you did not test
+limitations: "Single H200 LoRA; 1k batch 1 slower; candidate 32k untested; reproduction verified with cached public data and model, initial downloads not timed; Modal CPU conventions suite failed, including port-range and procfs environment errors."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

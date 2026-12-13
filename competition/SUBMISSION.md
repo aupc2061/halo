@@ -47,7 +47,7 @@ No third-party published optimization beyond Halo and its dependencies, as repor
 
 ## Limits
 
-The measured prototype covers single-H200 Mini LoRA. Candidate 32k and multi-GPU behavior have not been verified; no full reference-kit result block was produced for the combined partial runs. The 1k batch-1 point was slower.
+The measured prototype covers single-H200 Mini LoRA. Candidate 32k and multi-GPU behavior have not been verified; no full reference-kit result block was produced for the combined partial runs. The 1k batch-1 point was slower. Focused CPU tests and Ruff passed; the full CPU conventions suite failed in Modal, including port-range and procfs environment errors.
 
 ## Acknowledgment
 
