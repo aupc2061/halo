@@ -34,7 +34,9 @@
 </tbody></table></div>
 <p>The reference point-level data and loss checks passed at all nine shapes. The 1024-token batch-1 throughput regression was outside the benchmark's noise margin; the other measured differences were within it. One new 4096-token batch-5 baseline launch ran without a discarded warm-up. A baseline capacity probe at 32768 tokens, batch 1, ran out of memory; the candidate was not tested there.</p>
 <h2>Reproduction and limits</h2>
-<p>Base: <code>70cd62be9e925056afac9b8fa005bb72573079f8</code>. Candidate: <code>e84b27a752a1694ecc20149f4950efcf09a13a80</code>. Reference row: <code>inkling2-mini-sft-lora-1gpu</code>. A clean-checkout reproduction command remains to be verified. These results cover one H200 and LoRA training; they do not establish multi-GPU behavior.</p>
+<p>Base: <code>70cd62be9e925056afac9b8fa005bb72573079f8</code>. Candidate optimization: <code>e84b27a752a1694ecc20149f4950efcf09a13a80</code>. On the public Halo 1.3.0 Hopper image, run the following command on each checkout:</p>
+<pre><code>python scripts/benchmarks/reference/compare.py measure inkling2-mini-sft-lora-1gpu --point 4096x1 --root /tmp/halo-reference</code></pre>
+<p>The command completed for both revisions on one H200 using cached public model and data files, with no Hugging Face token passed to the runs. The initial model and data download was not timed. These results cover one H200 and LoRA training; they do not establish multi-GPU behavior.</p>
 <h2>Platforms used</h2>
 <p>Modal: one H200 for benchmark measurements and CPU-only jobs to collect and check saved records.</p>
 <h2>Third-party materials</h2>

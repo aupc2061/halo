@@ -39,7 +39,7 @@ The first new 4k batch-5 baseline repeat had no discarded warm-up. The reference
 python scripts/benchmarks/reference/compare.py measure inkling2-mini-sft-lora-1gpu --point 4096x1 --root /tmp/halo-reference
 ```
 
-The command targets one H200. A clean-checkout reproduction is pending.
+The command completed from clean checkouts of base and candidate on one H200 in under three minutes per side with cached public data and model files; initial downloads were not timed.
 
 ## What it builds on
 
@@ -47,7 +47,7 @@ No third-party published optimization beyond Halo and its dependencies, as repor
 
 ## Limits
 
-The measured prototype covers single-H200 Mini LoRA. Candidate 32k, the complete combined reference report, and multi-GPU behavior have not been verified. The 1k batch-1 point was slower.
+The measured prototype covers single-H200 Mini LoRA. Candidate 32k and multi-GPU behavior have not been verified; no full reference-kit result block was produced for the combined partial runs. The 1k batch-1 point was slower.
 
 ## Acknowledgment
 
